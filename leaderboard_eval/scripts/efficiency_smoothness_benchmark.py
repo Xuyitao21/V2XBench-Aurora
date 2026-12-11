@@ -1,3 +1,8 @@
+# Adapted from the Bench2Drive efficiency and smoothness evaluation script:
+# https://github.com/Thinklab-SJTU/Bench2Drive/blob/main/tools/efficiency_smoothness_benchmark.py
+# AURORA changes the command-line inputs and retains the upstream metric calculations.
+# Upstream license: https://github.com/Thinklab-SJTU/Bench2Drive#license
+
 from scipy.signal import savgol_filter
 # import numpy.typing as npt
 import numpy as np

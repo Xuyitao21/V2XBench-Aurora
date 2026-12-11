@@ -69,12 +69,13 @@ data/
 │   ├── data/
 │   │   └── <scenario>/<route>/
 │   └── maps/
-│       └── Town{01,02,03,04,05,10,12,13}_HD_map.npz
+│       └── Town{01,02,03,04,05,10HD,12,13}_HD_map.npz
 └── splits/
     ├── V2Xbench_base_train_val_split.json
     └── resampling_routes/
 ```
 
+The map converter accepts both `Town10HD_HD_map.npz` and `Town10_HD_map.npz`.
 Generate the train, validation, and map PKLs and the resampling labels in `data/infos/`.
 
 ```bash
@@ -135,3 +136,5 @@ leaderboard_eval/scripts/run_custom50.sh "$CKPT" outputs/custom50
 python leaderboard_eval/scripts/efficiency_smoothness_benchmark.py \
     --file outputs/custom50/results.json --metric_dir outputs/custom50/records
 ```
+
+Driving Efficiency and Driving Smoothness use the [Bench2Drive evaluation script and metric definitions](https://github.com/Thinklab-SJTU/Bench2Drive/blob/main/tools/efficiency_smoothness_benchmark.py).

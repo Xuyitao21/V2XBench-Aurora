@@ -108,12 +108,18 @@ def apply_trans_xy(vec_xy, transform_matrix):
     t = transform_matrix @ vec
     return t[0:2]
 
+def _normalize_town_name(town_name):
+    return 'Town10' if town_name == 'Town10HD' else town_name
+
 def generate_map(map_root, out_dir):
     map_infos = {}
     for file_name in sorted(os.listdir(map_root)):
         if file_name.endswith('_HD_map.npz'):
+            source_town = file_name.split('_')[0]
+            town_name = _normalize_town_name(source_town)
+            if source_town != town_name and os.path.isfile(join(map_root, f'{town_name}_HD_map.npz')):
+                continue
             map_info = dict(np.load(join(map_root,file_name), allow_pickle=True)['arr'])
-            town_name = file_name.split('_')[0]
             map_infos[town_name] = {}
             lane_points = []
             lane_types = []
@@ -201,10 +207,7 @@ def preprocess(folder_list, idx, shard, legacy_visibility=False):
             ann_stem = ann_name.split('.')[0]
 
             frame_data['folder'] = route_name
-            town_name = route_name.split('_')[0]
-            if town_name == 'Town10HD':
-                town_name = 'Town10'
-            frame_data['town_name'] = town_name
+            frame_data['town_name'] = _normalize_town_name(route_name.split('_')[0])
             frame_data['route'] = scenario + '_' + route_name.split('_')[2] + '_' + route_name.split('_')[3]
             world2ego = left2right @ measurements['ego_matrix'] @ left2right
             ego2world = np.linalg.inv(world2ego)
