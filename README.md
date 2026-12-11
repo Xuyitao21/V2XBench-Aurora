@@ -1,13 +1,21 @@
-# [🎉 AAAI 2027] Roadside-Cooperative Autonomous Driving: From Data Platform to Vision-Language End-to-End Reasoning
+<div align="center">
+  <h3>[🎉 AAAI 2027] Roadside-Cooperative Autonomous Driving:<br>
+  From Data Platform to Vision-Language End-to-End Reasoning</h3>
 
-Yitao Xu<sup>1</sup>, Tong Wu<sup>1</sup>, Yiyan Wu<sup>1</sup>, Guoji Xu<sup>2</sup>, Yanbo Jiang<sup>1</sup>, Jiahao Wang<sup>1</sup>, Zehong Ke<sup>1</sup>, Junkai Jiang<sup>1</sup>, Fang Zhang<sup>3,*</sup>, Jianqiang Wang<sup>1,*</sup>
+  <p>Yitao Xu<sup>1</sup>, Tong Wu<sup>1</sup>, Yiyan Wu<sup>1</sup>, Guoji Xu<sup>2</sup>, Yanbo Jiang<sup>1</sup>,<br>
+  Jiahao Wang<sup>1</sup>, Zehong Ke<sup>1</sup>, Junkai Jiang<sup>1</sup>, Fang Zhang<sup>3,*</sup>, Jianqiang Wang<sup>1,*</sup></p>
 
-<sup>1</sup> School of Vehicle and Mobility, Tsinghua University  
-<sup>2</sup> Suzhou Automotive Research Institute, Tsinghua University  
-<sup>3</sup> State Key Laboratory of Intelligent Vehicle and Mobility, Tsinghua University  
-<sup>*</sup> Corresponding authors.
+  <p><sup>1</sup> School of Vehicle and Mobility, Tsinghua University<br>
+  <sup>2</sup> Suzhou Automotive Research Institute, Tsinghua University<br>
+  <sup>3</sup> State Key Laboratory of Intelligent Vehicle and Mobility, Tsinghua University</p>
 
-[Paper](https://arxiv.org/abs/2608.21032) · [Dataset](https://huggingface.co/datasets/Xuyt21/v2xbench)
+  <p><sup>*</sup> Corresponding authors.</p>
+
+  <p>
+    <a href="https://arxiv.org/abs/2608.21032"><img src="https://img.shields.io/badge/arXiv-AURORA-red" alt="arXiv paper"></a>
+    <a href="https://huggingface.co/datasets/Xuyt21/v2xbench"><img src="https://img.shields.io/badge/Dataset-V2XBench-blue" alt="V2XBench dataset"></a>
+  </p>
+</div>
 
 ## Abstract
 
@@ -39,17 +47,17 @@ Vehicle-to-Everything (V2X) cooperation enables beyond-line-of-sight perception,
 
 ## Installation
 
-Run the following from the repository root on Linux with the CUDA 11.8 toolkit.
-
 ```bash
-conda create -n aurora python=3.10 pip zstd -c conda-forge -y
+git clone https://github.com/Xuyitao21/V2XBench-Aurora.git
+cd V2XBench-Aurora
+conda create -n aurora python=3.10 pip zstd ninja setuptools wheel psutil -c conda-forge -y
 conda activate aurora
-python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
-python -m pip install -r requirements.txt
-python -m pip install ninja wheel psutil
-MAX_JOBS=4 python -m pip install 'flash-attn==2.7.4.post1' --no-build-isolation
-# Build the repository's MMCV package and CUDA operators.
-MAX_JOBS=4 FORCE_CUDA=1 python -m pip install --no-build-isolation --no-deps -e .
+conda install -y -c nvidia/label/cuda-11.8.0 cuda-toolkit=11.8.0
+
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.txt
+pip install flash-attn==2.7.4.post1 --no-build-isolation
+pip install --no-build-isolation -e .
 ```
 
 ## Dataset Preparation
@@ -77,13 +85,10 @@ python tools/build_seq_resample_labels.py
 
 ## Training
 
-Download the shared vision initialization and language-model weights.
+AURORA uses pretrained weights from [OmniDrive](https://github.com/NVlabs/OmniDrive).
 
-```bash
-mkdir -p ckpts
-curl -fL https://github.com/NVlabs/OmniDrive/releases/download/v1.0/eva02_petr_proj.pth -o ckpts/eva02_petr_proj.pth
-huggingface-cli download exiawsh/pretrain_qformer --local-dir ckpts/pretrain_qformer
-```
+- [Language-model weights](https://huggingface.co/exiawsh/pretrain_qformer/tree/main) → `ckpts/pretrain_qformer/`
+- [Vision encoder and projector weights](https://github.com/NVlabs/OmniDrive/releases/download/v1.0/eva02_petr_proj.pth) → `ckpts/eva02_petr_proj.pth`
 
 We train the model in five stages using eight GPUs.
 
