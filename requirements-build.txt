@@ -1,0 +1,5 @@
+ninja
+packaging
+psutil
+setuptools
+wheel

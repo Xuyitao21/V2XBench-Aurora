@@ -50,14 +50,13 @@ Vehicle-to-Everything (V2X) cooperation enables beyond-line-of-sight perception,
 ```bash
 git clone https://github.com/Xuyitao21/V2XBench-Aurora.git
 cd V2XBench-Aurora
-conda create -n aurora python=3.10 pip zstd ninja setuptools wheel psutil -c conda-forge -y
+conda create -n aurora python=3.10 pip -y
 conda activate aurora
 conda install -y -c nvidia/label/cuda-11.8.0 cuda-toolkit=11.8.0
 
 pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
-pip install -r requirements.txt
-pip install flash-attn==2.7.4.post1 --no-build-isolation
-pip install --no-build-isolation -e .
+pip install -r requirements-build.txt
+pip install --no-build-isolation -r requirements.txt -e .
 ```
 
 ## Dataset Preparation

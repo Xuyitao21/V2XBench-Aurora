@@ -1,9 +1,10 @@
 # Install the accelerator-specific PyTorch/torchvision stack first.
+-r requirements-build.txt
+flash-attn==2.7.4.post1
 numpy==1.26.4
 scipy==1.15.3
 opencv-python==4.11.0.86
 addict
-packaging
 Pillow
 matplotlib
 pycocotools
