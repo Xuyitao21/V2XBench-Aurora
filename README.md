@@ -3,13 +3,13 @@
   From Data Platform to Vision-Language End-to-End Reasoning</h3>
 
   <p>Yitao Xu<sup>1</sup>, Tong Wu<sup>1</sup>, Yiyan Wu<sup>1</sup>, Guoji Xu<sup>2</sup>, Yanbo Jiang<sup>1</sup>,<br>
-  Jiahao Wang<sup>1</sup>, Zehong Ke<sup>1</sup>, Junkai Jiang<sup>1</sup>, Fang Zhang<sup>3,*</sup>, Jianqiang Wang<sup>1,*</sup></p>
+  Jiahao Wang<sup>1</sup>, Zehong Ke<sup>1</sup>, Junkai Jiang<sup>1</sup>, Fang Zhang<sup>3,*</sup>, Jianqiang Wang<sup>1</sup></p>
 
   <p><sup>1</sup> School of Vehicle and Mobility, Tsinghua University<br>
   <sup>2</sup> Suzhou Automotive Research Institute, Tsinghua University<br>
   <sup>3</sup> State Key Laboratory of Intelligent Vehicle and Mobility, Tsinghua University</p>
 
-  <p><sup>*</sup> Corresponding authors.</p>
+  <p><sup>*</sup> Corresponding author.</p>
 
   <p>
     <a href="https://arxiv.org/abs/2608.21032"><img src="https://img.shields.io/badge/arXiv-AURORA-red" alt="arXiv paper"></a>
