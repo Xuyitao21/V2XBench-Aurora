@@ -55,7 +55,6 @@ conda activate aurora
 conda install -y -c nvidia/label/cuda-11.8.0 cuda-toolkit=11.8.0
 
 pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
-pip install -r requirements-build.txt
 pip install --no-build-isolation -r requirements.txt -e .
 ```
 
