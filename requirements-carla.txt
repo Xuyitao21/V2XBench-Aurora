@@ -1,0 +1,7 @@
+# The CARLA Python API must separately match the simulator version and Python ABI.
+py-trees==0.8.3
+simple_watchdog_timer
+ephem
+dictor
+xmlschema
+requests
